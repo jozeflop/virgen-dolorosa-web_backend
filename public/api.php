@@ -13,6 +13,7 @@ $dbName = getenv('DB_NAME') ?: ($dbName ?? 'virgen_dolorosa');
 $dbUser = getenv('DB_USER') ?: ($dbUser ?? 'root');
 $dbPass = getenv('DB_PASS') ?: ($dbPass ?? '');
 $resource = $_GET['resource'] ?? 'health';
+if ($resource === 'contact') { require_once __DIR__ . '/contact.php'; handle_contact_request(); }
 $allowed = ['banners'=>'banner','news'=>'news','events'=>'event','gallery'=>'gallery','pages'=>'page','documents'=>'document'];
 try {
   $pdo = new PDO("mysql:host={$dbHost};dbname={$dbName};charset=utf8mb4", $dbUser, $dbPass, [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
